@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12345a">
+  <meta name="description" content="REJI Senior Secondary School management and examination portal">
+  <title>REJI Senior Secondary School</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>REJI <small>SENIOR SECONDARY SCHOOL</small></span></a>
+    <div class="top-actions"><span id="connectionStatus" class="muted">Connecting…</span><button id="logoutBtn" class="btn btn-outline hidden">Sign out</button></div>
+  </header>
+  <main class="shell">
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <p class="eyebrow">LEARN · LEAD · SUCCEED</p>
+        <h1>Welcome to<br><span>REJI SCHOOL</span></h1>
+        <p class="hero-copy">A secure school portal for learning, teaching, examinations and academic progress.</p>
+        <div class="hero-points"><span>✓ Grades 9–12</span><span>✓ Scheduled examinations</span><span>✓ Verified certificates</span></div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Student registration</button></div>
+        <form id="loginForm" class="form">
+          <h2>Sign in to your account</h2>
+          <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+          <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+          <button class="btn btn-primary full" type="submit">Sign in</button>
+        </form>
+        <form id="registerForm" class="form hidden">
+          <h2>Student registration</h2>
+          <p class="muted small">Registration creates a student profile. A school administrator must assign the student to a class before course access.</p>
+          <label>Full name<input id="regName" required maxlength="120"></label>
+          <label>Email address<input id="regEmail" type="email" required></label>
+          <label>Phone (optional)<input id="regPhone" type="tel"></label>
+          <label>Grade<select id="regGrade" required><option value="">Choose grade</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
+          <label id="streamLabel" class="hidden">Stream<select id="regStream"><option value="">Choose stream</option><option value="Natural">Natural</option><option value="Social">Social</option></select></label>
+          <label>Password<input id="regPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="btn btn-primary full" type="submit">Create student account</button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><p class="eyebrow">SCHOOL PORTAL</p><h1 id="welcomeTitle">Dashboard</h1><p id="welcomeMeta" class="muted"></p></div><span id="roleBadge" class="role-badge"></span></div>
+      <nav id="dashboardNav" class="dashboard-nav"></nav>
+      <div id="dashboardContent" class="dashboard-content"></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> REJI Senior Secondary School · Secure academic portal</footer>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

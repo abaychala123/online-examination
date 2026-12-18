@@ -1,0 +1,11 @@
+{
+  "name": "REJI Senior Secondary School",
+  "short_name": "REJI School",
+  "description": "School management and examination portal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#12345a",
+  "icons": [{"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
